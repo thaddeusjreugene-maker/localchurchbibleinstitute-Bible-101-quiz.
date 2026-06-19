@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible 101 &mdash; Quiz 1 | High Point FWB Bible Institute</title>
+<style>
+  :root{
+    --navy:#1F3A5F;
+    --navy-deep:#16293f;
+    --gold:#9A7A22;
+    --gold-light:#c79a2e;
+    --paper:#f7f4ec;
+    --ink:#222;
+    --good:#2e6b3e;
+    --bad:#9c2b2b;
+    --line:#d8d0bd;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:24px 20px 80px;}
+
+  /* ---- Header / cover ---- */
+  header.cover{
+    text-align:center;
+    border-bottom:3px solid var(--gold);
+    padding:36px 20px 30px;
+    background:var(--navy);
+    color:#fff;
+  }
+  header.cover .inst{
+    font-size:0.82rem;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--gold-light);margin:0 0 18px;
+  }
+  header.cover h1{font-size:2.05rem;margin:0 0 6px;font-weight:700;}
+  header.cover .sub{font-style:italic;color:#dfe6f0;margin:0;font-size:1.1rem;}
+  header.cover .ref{margin:16px 0 0;font-size:0.95rem;color:#cdd6e4;}
+
+  /* ---- Cards / sections ---- */
+  .card{
+    background:#fff;border:1px solid var(--line);
+    border-radius:6px;padding:26px 24px;margin-top:24px;
+    box-shadow:0 1px 0 rgba(0,0,0,0.03);
+  }
+  .start-card{text-align:center;}
+  .start-card p{font-size:1.05rem;color:#3a3a3a;}
+  label.name-label{display:block;font-weight:700;color:var(--navy);margin:22px 0 8px;}
+  input[type=text]{
+    width:100%;max-width:380px;padding:13px 14px;font-family:inherit;font-size:1.05rem;
+    border:1px solid #b9b09a;border-radius:5px;background:var(--paper);
+  }
+  input[type=text]:focus{outline:3px solid var(--gold-light);outline-offset:1px;border-color:var(--gold);}
+
+  .btn{
+    display:inline-block;cursor:pointer;font-family:inherit;
+    background:var(--gold);color:#fff;border:none;border-radius:5px;
+    padding:14px 34px;font-size:1.08rem;font-weight:700;letter-spacing:0.02em;
+    margin-top:22px;transition:background .15s ease;
+  }
+  .btn:hover{background:var(--gold-light);}
+  .btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}
+  .btn.secondary{background:var(--navy);}
+  .btn.secondary:hover{background:var(--navy-deep);}
+
+  .section-label{
+    font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin:0 0 4px;
+  }
+  .section-title{font-size:1.4rem;color:var(--navy);margin:0 0 4px;border-bottom:2px solid var(--gold);padding-bottom:10px;}
+
+  /* ---- Questions ---- */
+  .q{padding:20px 0;border-bottom:1px solid #eee5d2;}
+  .q:last-child{border-bottom:none;}
+  .q .qnum{color:var(--gold);font-weight:700;}
+  .q .qtext{font-size:1.08rem;color:#1d1d1d;margin:0 0 14px;}
+  .q .qtext em{color:var(--navy);}
+  .opt{display:block;margin:0 0 9px;padding:11px 14px;border:1px solid #ddd4be;border-radius:5px;
+       cursor:pointer;background:#fff;transition:background .1s,border-color .1s;}
+  .opt:hover{background:#faf7ee;border-color:var(--gold);}
+  .opt input{margin-right:11px;accent-color:var(--navy);transform:scale(1.15);}
+  .opt.chosen{background:#eef2f8;border-color:var(--navy);}
+
+  .tf-row .opt{display:inline-block;width:calc(50% - 7px);text-align:center;}
+  .tf-row .opt:first-of-type{margin-right:10px;}
+
+  /* ---- Results ---- */
+  .scorebox{text-align:center;background:var(--navy);color:#fff;border-radius:6px;padding:30px 20px;margin-bottom:6px;}
+  .scorebox .pct{font-size:3.4rem;font-weight:700;line-height:1;color:#fff;}
+  .scorebox .grade{font-size:1.5rem;color:var(--gold-light);margin-top:6px;font-weight:700;letter-spacing:0.05em;}
+  .scorebox .raw{margin-top:10px;color:#d3dbe8;font-size:1rem;}
+  .scorebox .who{margin:0 0 14px;font-size:1.05rem;color:#dfe6f0;font-style:italic;}
+
+  .review .q{border-bottom:1px solid #eee5d2;}
+  .verdict{font-weight:700;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;display:inline-block;margin-bottom:8px;}
+  .verdict.right{color:var(--good);}
+  .verdict.wrong{color:var(--bad);}
+  .ans-line{margin:4px 0;font-size:0.98rem;}
+  .ans-line .lab{color:#666;}
+  .ans-correct{color:var(--good);font-weight:700;}
+  .ans-yours{color:var(--bad);font-weight:700;}
+
+  .err{color:var(--bad);font-weight:700;margin-top:12px;min-height:1.2em;}
+  .hidden{display:none;}
+  footer{text-align:center;color:#8a8164;font-size:0.85rem;margin-top:40px;font-style:italic;}
+
+  @media print{
+    .btn,.err{display:none !important;}
+    body{background:#fff;}
+    header.cover{background:#fff;color:#000;border-bottom:2px solid #000;}
+    header.cover .inst,header.cover .sub,header.cover .ref{color:#333;}
+    .scorebox{background:#fff;color:#000;border:2px solid #000;}
+    .scorebox .pct,.scorebox .grade,.scorebox .raw,.scorebox .who{color:#000;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+  @media (max-width:520px){
+    header.cover h1{font-size:1.6rem;}
+    .tf-row .opt{width:100%;display:block;}
+    .tf-row .opt:first-of-type{margin-right:0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <p class="inst">High Point Free Will Baptist Bible Institute</p>
+  <h1>Bible 101 &mdash; Quiz 1</h1>
+  <p class="sub">What Is the Bible?</p>
+  <p class="ref">Keep therefore the words of this covenant &mdash; KJV</p>
+</header>
+
+<div class="wrap">
+
+  <!-- START SCREEN -->
+  <section id="start" class="card start-card">
+    <p>This quiz covers the nature, inspiration, and authority of Scripture.
+       There are <strong>23 questions</strong> &mdash; multiple choice and true/false.
+       Your score is figured the moment you finish.</p>
+    <label class="name-label" for="student">Student name</label>
+    <input type="text" id="student" placeholder="Enter your full name" autocomplete="name">
+    <div class="err" id="nameErr"></div>
+    <button class="btn" id="beginBtn">Begin Quiz</button>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <p class="section-label">Part A</p>
+      <h2 class="section-title">Multiple Choice</h2>
+      <div id="mcQuestions"></div>
+    </div>
+    <div class="card">
+      <p class="section-label">Part B</p>
+      <h2 class="section-title">True or False</h2>
+      <div id="tfQuestions"></div>
+    </div>
+    <div class="err" id="quizErr"></div>
+    <div style="text-align:center;">
+      <button class="btn" id="submitBtn">Submit &amp; Grade</button>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <div class="scorebox">
+        <p class="who" id="resName"></p>
+        <div class="pct" id="resPct"></div>
+        <div class="grade" id="resGrade"></div>
+        <div class="raw" id="resRaw"></div>
+      </div>
+      <p id="emailStatus" style="text-align:center;font-size:0.95rem;margin:14px 0 0;"></p>
+    </div>
+    <div class="card review">
+      <p class="section-label">Review</p>
+      <h2 class="section-title">Answer Key</h2>
+      <div id="reviewList"></div>
+    </div>
+    <div style="text-align:center;">
+      <button class="btn secondary" id="printBtn">Print / Save Results</button>
+      <button class="btn" id="retakeBtn">Take Again</button>
+    </div>
+  </section>
+
+  <footer>Soli Deo Gloria</footer>
+</div>
+
+<script>
+/* ---------- QUIZ DATA ----------
+   correct = index of correct option (MC) or "T"/"F" (true-false) */
+const mc = [
+  {q:'The word "Bible" comes from the Greek word <em>biblia</em>, which means:',
+   opts:["Holy writings","Books","Divine revelation","Sacred text"], correct:1},
+  {q:'The Greek word <em>theopneustos</em> literally means:',
+   opts:["God-inspired","God-written","God-breathed","God-approved"], correct:2},
+  {q:'Which passage declares "All scripture is given by inspiration of God"?',
+   opts:["2 Peter 1:20-21","2 Timothy 3:16","John 17:17","Psalm 19:7"], correct:1},
+  {q:'The doctrine of <em>sola Scriptura</em> means:',
+   opts:["Scripture plus tradition","Scripture alone","Scripture and reason","Scripture and experience"], correct:1},
+  {q:'Who said, "The Word of God is not given merely for information but for command"?',
+   opts:["John Gill","Matthew Henry","Albert Barnes","Warren Wiersbe"], correct:1},
+  {q:'Inerrancy means that Scripture:',
+   opts:["Contains no errors in the original manuscripts","Is completely perfect in every translation","Has no difficult passages","Is easy for everyone to understand"], correct:0},
+  {q:'Which psalm declares "The words of the LORD are pure words"?',
+   opts:["Psalm 1","Psalm 12","Psalm 23","Psalm 119"], correct:1},
+  {q:'The authority of Scripture is derived from:',
+   opts:["Church councils","Its divine authorship","Human wisdom","Cultural acceptance"], correct:1},
+  {q:'According to Hebrews 4:12, the word of God is:',
+   opts:["Quick and powerful","Gentle and kind","Old and outdated","Simple and easy"], correct:0},
+  {q:'Warren Wiersbe viewed the Bible as:',
+   opts:["An ancient history book","Living and active truth","A collection of moral stories","Outdated wisdom"], correct:1},
+  {q:"W.E. Vine's primary contribution was in:",
+   opts:["Archaeology","Church history","Linguistic precision","Pastoral counseling"], correct:2},
+  {q:'According to Numbers 23:19, God is not a man that He should:',
+   opts:["Lie","Change","Forget","Sleep"], correct:0}
+];
+
+const tf = [
+  {q:"The Bible was written over approximately 1,500 years.", correct:"T"},
+  {q:"Matthew Henry emphasized that Scripture is God's love letter to humanity.", correct:"T"},
+  {q:"John Gill defended the supremacy of Scripture over tradition.", correct:"T"},
+  {q:"The Bible contains about 30 books total.", correct:"F"},
+  {q:"Infallibility means Scripture is incapable of deceiving or misleading.", correct:"T"},
+  {q:'Jesus affirmed that "one jot or one tittle shall in no wise pass from the law."', correct:"T"},
+  {q:"Albert Barnes emphasized the evidential approach to inerrancy through fulfilled prophecy.", correct:"T"},
+  {q:"The church grants authority to the Bible.", correct:"F"},
+  {q:"The Bible was written by over forty different authors.", correct:"T"},
+  {q:'John 10:35 states "the scripture cannot be broken."', correct:"T"},
+  {q:"Inerrancy applies to all modern translations equally.", correct:"F"}
+];
+
+const LETTERS = ["A","B","C","D"];
+const TOTAL = mc.length + tf.length;
+
+/* ---- Email results to the instructor (FormSubmit, free, no signup) ---- */
+const RESULTS_EMAIL = "Pastorthad@highpointfw.com";
+const QUIZ_LABEL = "Bible 101 — Quiz 1: What Is the Bible?";
+
+/* ---------- BUILD QUESTIONS ---------- */
+function buildMC(){
+  const box = document.getElementById('mcQuestions');
+  mc.forEach((item,i)=>{
+    const n = i+1;
+    let html = `<div class="q"><p class="qtext"><span class="qnum">${n}.</span> ${item.q}</p>`;
+    item.opts.forEach((o,oi)=>{
+      html += `<label class="opt" data-mc="${i}" data-oi="${oi}">
+        <input type="radio" name="mc${i}" value="${oi}"> ${LETTERS[oi]}) ${o}</label>`;
+    });
+    html += `</div>`;
+    box.insertAdjacentHTML('beforeend', html);
+  });
+}
+function buildTF(){
+  const box = document.getElementById('tfQuestions');
+  tf.forEach((item,i)=>{
+    const n = mc.length + i + 1;
+    let html = `<div class="q"><p class="qtext"><span class="qnum">${n}.</span> ${item.q}</p>
+      <div class="tf-row">
+        <label class="opt" data-tf="${i}" data-val="T"><input type="radio" name="tf${i}" value="T"> True</label>
+        <label class="opt" data-tf="${i}" data-val="F"><input type="radio" name="tf${i}" value="F"> False</label>
+      </div></div>`;
+    box.insertAdjacentHTML('beforeend', html);
+  });
+}
+
+/* highlight chosen option */
+document.addEventListener('change', e=>{
+  if(e.target.type!=='radio') return;
+  const group = e.target.name;
+  document.querySelectorAll(`input[name="${group}"]`).forEach(r=>{
+    r.closest('.opt').classList.toggle('chosen', r.checked);
+  });
+});
+
+/* ---------- FLOW ---------- */
+let studentName = "";
+
+document.getElementById('beginBtn').addEventListener('click', ()=>{
+  const val = document.getElementById('student').value.trim();
+  if(!val){
+    document.getElementById('nameErr').textContent = "Please enter your name to begin.";
+    document.getElementById('student').focus();
+    return;
+  }
+  studentName = val;
+  document.getElementById('nameErr').textContent = "";
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+
+function grade(){
+  // check all answered
+  let unanswered = [];
+  for(let i=0;i<mc.length;i++){ if(!document.querySelector(`input[name="mc${i}"]:checked`)) unanswered.push(i+1); }
+  for(let i=0;i<tf.length;i++){ if(!document.querySelector(`input[name="tf${i}"]:checked`)) unanswered.push(mc.length+i+1); }
+  const errEl = document.getElementById('quizErr');
+  if(unanswered.length){
+    errEl.textContent = `Please answer every question. Missing: ${unanswered.join(", ")}.`;
+    return;
+  }
+  errEl.textContent = "";
+
+  let correct = 0;
+  const review = [];
+
+  mc.forEach((item,i)=>{
+    const picked = parseInt(document.querySelector(`input[name="mc${i}"]:checked`).value,10);
+    const ok = picked === item.correct;
+    if(ok) correct++;
+    review.push({n:i+1, q:item.q, ok,
+      yours:`${LETTERS[picked]}) ${item.opts[picked]}`,
+      right:`${LETTERS[item.correct]}) ${item.opts[item.correct]}`});
+  });
+  tf.forEach((item,i)=>{
+    const picked = document.querySelector(`input[name="tf${i}"]:checked`).value;
+    const ok = picked === item.correct;
+    if(ok) correct++;
+    const word = v => v==="T" ? "True" : "False";
+    review.push({n:mc.length+i+1, q:item.q, ok,
+      yours:word(picked), right:word(item.correct)});
+  });
+
+  const pct = Math.round((correct/TOTAL)*100);
+  const grade = pct>=90?"A":pct>=80?"B":pct>=70?"C":pct>=60?"D":"F";
+
+  document.getElementById('resName').textContent = studentName;
+  document.getElementById('resPct').textContent = pct + "%";
+  document.getElementById('resGrade').textContent = "Grade: " + grade;
+  document.getElementById('resRaw').textContent = `${correct} of ${TOTAL} correct`;
+
+  const rl = document.getElementById('reviewList');
+  rl.innerHTML = "";
+  review.forEach(r=>{
+    let html = `<div class="q">
+      <span class="verdict ${r.ok?'right':'wrong'}">${r.ok?'Correct':'Incorrect'}</span>
+      <p class="qtext"><span class="qnum">${r.n}.</span> ${r.q}</p>`;
+    if(r.ok){
+      html += `<p class="ans-line"><span class="lab">Answer:</span> <span class="ans-correct">${r.right}</span></p>`;
+    } else {
+      html += `<p class="ans-line"><span class="lab">Your answer:</span> <span class="ans-yours">${r.yours}</span></p>
+               <p class="ans-line"><span class="lab">Correct answer:</span> <span class="ans-correct">${r.right}</span></p>`;
+    }
+    html += `</div>`;
+    rl.insertAdjacentHTML('beforeend', html);
+  });
+
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  emailResults({correct, pct, grade, review});
+}
+
+/* ---- POST results to the instructor's inbox ---- */
+function emailResults({correct, pct, grade, review}){
+  const statusEl = document.getElementById('emailStatus');
+  statusEl.textContent = "Sending results to the instructor…";
+  statusEl.style.color = "#666";
+
+  const missed = review.filter(r=>!r.ok)
+    .map(r=>`Q${r.n}: chose ${r.yours} — correct: ${r.right}`);
+
+  const payload = {
+    _subject: `Bible 101 Quiz 1 — ${studentName} — ${pct}% (${grade})`,
+    _template: "table",
+    Quiz: QUIZ_LABEL,
+    Student: studentName,
+    Score: `${correct} of ${TOTAL} (${pct}%)`,
+    Grade: grade,
+    Submitted: new Date().toLocaleString(),
+    "Missed Questions": missed.length ? missed.join("\n") : "None — perfect score"
+  };
+
+  fetch(`https://formsubmit.co/ajax/${RESULTS_EMAIL}`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json","Accept":"application/json"},
+    body: JSON.stringify(payload)
+  })
+  .then(r=>r.json())
+  .then(()=>{
+    statusEl.textContent = "Your results have been sent to the instructor.";
+    statusEl.style.color = "var(--good)";
+  })
+  .catch(()=>{
+    statusEl.textContent = "Your score is shown below. (Results could not be emailed — please notify your instructor.)";
+    statusEl.style.color = "var(--bad)";
+  });
+}
+
+document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+document.getElementById('retakeBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('input[type=radio]').forEach(r=>{r.checked=false; r.closest('.opt').classList.remove('chosen');});
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+  document.getElementById('student').value = studentName;
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* init */
+buildMC();
+buildTF();
+</script>
+</body>
+</html>
